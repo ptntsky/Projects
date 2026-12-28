@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Паросток: мікрозелень, автоферми, розумний дім</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">🌱 Паросток</a>
+  <nav><a href="#catalog">Каталог</a><a href="#calc">Калькулятор</a><a href="#news">Новини</a></nav>
+  <input id="search" type="search" placeholder="Пошук" aria-label="Пошук">
+  <button id="authBtn">Увійти</button>
+  <button id="cartBtn">🛒 <span id="count">0</span></button>
+</header>
+<main id="top">
+  <section id="carousel">
+    <button data-step="-1" aria-label="Назад">‹</button>
+    <div id="slide"></div>
+    <button data-step="1" aria-label="Далі">›</button>
+  </section>
+
+  <section id="catalog">
+    <h2>Каталог</h2>
+    <div id="filters"></div>
+    <div class="tools">
+      <label>Сортувати <select id="sort">
+        <option value="">без сортування</option><option value="name">за назвою</option>
+        <option value="asc">дешевші спочатку</option><option value="desc">дорожчі спочатку</option>
+      </select></label>
+      <label>Ціна від <input id="min" type="number" min="0"></label>
+      <label>до <input id="max" type="number" min="0"></label>
+    </div>
+    <div id="cards"></div>
+    <button id="more">Більше</button>
+  </section>
+
+  <section id="calc">
+    <h2>Окупність автоферми</h2>
+    <form id="farm">
+      <label>Культура <select name="crop"></select></label>
+      <label>Лотків <input name="trays" type="number" value="8" min="1" max="500" required></label>
+      <label>Ціна за 100 г, грн <input name="price" type="number" value="120" min="1" required></label>
+      <label>Потужність ламп, Вт <input name="watt" type="number" value="100" min="0" required></label>
+      <label>Світло, год/добу <input name="hours" type="number" value="14" min="0" max="24" required></label>
+      <label>Тариф, грн/кВт·год <input name="tariff" type="number" value="4.32" step="0.01" min="0" required></label>
+      <label>Вартість ферми, грн <input name="cost" type="number" value="12000" min="0" required></label>
+      <button>Порахувати</button>
+    </form>
+    <output id="result"></output>
+  </section>
+
+  <section id="news"><h2>Новини</h2><div id="newsList"></div></section>
+</main>
+
+<dialog id="cart"><h3>Кошик</h3><div id="cartList"></div>
+<form id="order" hidden>
+  <label>Ім’я <input name="client" required pattern=".*\S.*"></label>
+  <label>Телефон <input name="phone" type="tel" required pattern="\+?[0-9 ]{10,16}" placeholder="+380 XX XXX XX XX"></label>
+  <button>Замовити</button>
+</form>
+<p id="orderDone"></p><button class="close">Закрити</button></dialog>
+<dialog id="auth">
+  <form>
+    <h3 id="authTitle">Вхід</h3>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Пароль <input name="pass" type="password" minlength="8" required></label>
+    <button>Продовжити</button>
+    <button type="button" id="toggle">Реєстрація</button>
+    <button type="button" class="close">Скасувати</button>
+  </form>
+</dialog>
+<dialog id="ad">
+  <img src="img/pro.svg" alt="Автоферма"><h3>Автоферма на 8 лотків</h3><p>Полив і світло за розкладом. Вам лишається зрізати.</p>
+  <button class="close" disabled></button>
+</dialog>
+<aside id="promo"><button aria-label="Закрити рекламу">×</button><img src="img/mini.svg" alt="Автоферма Mini"><b>Автоферма Mini: зелень на кухні</b></aside>
+<div id="subscribe" hidden>
+  <span>Підписатися на новини Паростка?</span>
+  <button id="yes">Так</button><button id="no">Ні</button>
+</div>
+<button id="up" hidden aria-label="Вгору">↑</button>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/windows.js"></script>
+</body>
+</html>
