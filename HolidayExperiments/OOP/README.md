@@ -20,18 +20,14 @@ Small, testable parts make a reliable farm.
 | 09 | STL and algorithms | ⬜ | — |
 | 10 | Farm simulator | ⬜ | — |
 
-## Build instructions
+## How to work
 
-From a lab folder, build its C++17 skeleton with:
-
-```sh
-cmake -S cpp -B cpp/build
-cmake --build cpp/build
-```
-
-Labs 02, 04, and 08 also have optional Rust comparisons. From one of those lab folders:
+No skeletons, no plans imposed from outside. For each topic, create your own
+folder (e.g. `01-classes-and-objects/`) and write code however you feel like.
+Build a single file quickly with:
 
 ```sh
-cd rust
-cargo run
+g++ -std=c++17 -Wall main.cpp -o main && ./main
 ```
+
+Mark a topic as done in the table above when it finally clicks.
