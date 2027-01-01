@@ -1,5 +1,0 @@
-build/
-*.o
-CMakeCache.txt
-compile_commands.json
-target/
