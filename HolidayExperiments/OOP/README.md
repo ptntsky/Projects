@@ -28,10 +28,3 @@ From a lab folder, build its C++17 skeleton with:
 cmake -S cpp -B cpp/build
 cmake --build cpp/build
 ```
-
-Labs 02, 04, and 08 also have optional Rust comparisons. From one of those lab folders:
-
-```sh
-cd rust
-cargo run
-```
